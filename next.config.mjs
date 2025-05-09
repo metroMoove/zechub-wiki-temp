@@ -1,6 +1,9 @@
 import createMDX from "@next/mdx";
 import rehypePlugins from "rehype-prism-plus";
 import remarkGfm from "remark-gfm";
+import { createRequire } from 'module';
+
+const require = createRequire(import.meta.url);
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {};
@@ -16,6 +19,5 @@ const withMDX = createMDX({
     // providerImportSource: "@mdx-js/react",
   },
 });
-
 
 export default withMDX(nextConfig);
